@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+  
+  --color-brand-primary: #6C3CF0; /* Royal Purple */
+  --color-brand-light: #B39DFF;    /* Lavender */
+  --color-brand-soft: #8E7DFF;     /* Soft Violet */
+  --color-brand-dark: #2A1B60;     /* Deep Purple-Black */
+  --color-brand-bg-dark: #0F0926;  /* True Dark BG */
+
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-fade-in: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-pulse-glow: pulseGlow 3s infinite ease-in-out;
+  --animate-carousel: carousel 40s linear infinite;
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(1deg);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes carousel {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Force dark variant matching on .dark class in root */
+@variant dark (&:where(.dark, .dark *));
+
+/* Global Base Styles */
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Premium Custom Utilities */
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glassmorphism {
+  background: rgba(15, 9, 38, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(179, 157, 255, 0.15);
+}
+
+.glassmorphism-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(108, 60, 240, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(108, 60, 240, 0.04);
+}
+
+.dark .glassmorphism-card {
+  background: rgba(42, 27, 96, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(179, 157, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Purple Glow Accent */
+.purple-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(108, 60, 240, 0.25) 0%, rgba(179, 157, 255, 0) 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .purple-glow {
+  background: radial-gradient(circle, rgba(142, 125, 255, 0.2) 0%, rgba(15, 9, 38, 0) 70%);
+}
+
+/* Gradient backgrounds */
+.bg-purple-gradient-light {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 50%, #ECE9FF 100%);
+}
+
+.bg-purple-gradient-dark {
+  background: linear-gradient(135deg, #0F0926 0%, #150E36 50%, #1E1250 100%);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-primary);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Card Hover Accent Line */
+.hover-accent-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-accent-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--color-brand-primary), var(--color-brand-light));
+  transition: width 0.3s ease;
+}
+
+.hover-accent-line:hover::after {
+  width: 100%;
+}
